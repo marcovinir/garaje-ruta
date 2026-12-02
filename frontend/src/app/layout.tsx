@@ -34,6 +34,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${titulos.variable} ${texto.variable} h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        {/* Las fotos (y la del LCP) vienen de Cloudinary: abrir la conexión ya ahorra DNS y TLS (#149). */}
+        <link rel="preconnect" href="https://res.cloudinary.com" />
+      </head>
       <body className="bg-fondo text-tinta flex min-h-full flex-col">{children}</body>
     </html>
   );
