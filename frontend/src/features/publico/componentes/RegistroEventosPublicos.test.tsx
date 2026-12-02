@@ -71,6 +71,46 @@ it("registra el botón genérico, las variantes de ficha y el flotante", () => {
   window.history.replaceState(null, "", "/");
 });
 
+it("en la ficha, el mismo clic pone la referencia en el mensaje y en los eventos", () => {
+  localStorage.clear();
+  window.history.replaceState(null, "", "/autos/corolla-17");
+  render(
+    <>
+      <RegistroEventosPublicos />
+      <h1 data-titulo-ficha>Corolla</h1>
+      <BotonesWhatsappFicha
+        tipo="auto"
+        numero="50600000000"
+        articulo={17}
+        datos={{ nombre: "Toyota Corolla", anio: 2018, precio: 8000000, url: "/autos/corolla-17" }}
+      />
+      <WhatsappFlotante numero="50600000000" />
+    </>,
+  );
+  const codigos = ["Consultar por WhatsApp", "Agendar una visita", "Escribinos por WhatsApp"].map(
+    (name) => {
+      const enlace = screen.getByRole<HTMLAnchorElement>("link", { name });
+      enlace.addEventListener("click", (e) => e.preventDefault(), { once: true });
+      fireEvent.click(enlace);
+      const texto = new URL(enlace.href).searchParams.get("text") ?? "";
+      return texto.match(/\nReferencia: (GR-[A-Z2-9]{4})$/)?.[1];
+    },
+  );
+  expect(codigos[0]).toBeTruthy();
+  expect(new Set(codigos).size).toBe(1); // mismo navegador y artículo: un solo tiquete
+  const llamadas = vi.mocked(registrarEvento).mock.calls;
+  expect(llamadas.map(([tipo]) => tipo)).toEqual([
+    "whatsapp_click",
+    "whatsapp_click",
+    "visit_request",
+    "whatsapp_click",
+  ]);
+  for (const [, datos] of llamadas) {
+    expect(datos).toMatchObject({ articulo: 17, contexto: { codigo: codigos[0] } });
+  }
+  window.history.replaceState(null, "", "/");
+});
+
 it("observa solo el envío del buscador de encabezado y omite el texto buscado", () => {
   render(
     <>

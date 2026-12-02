@@ -1,10 +1,11 @@
 import json
+import re
 
 from rest_framework import serializers
 
 from apps.articulos.models import Articulo, EstadoArticulo
 
-from .models import DispositivoEvento, EventoComercial, TipoEvento
+from .models import DispositivoEvento, TipoEvento
 
 PAGINAS = {
     "inicio",
@@ -66,7 +67,7 @@ class EventoComercialSerializer(serializers.Serializer):
         articulo = (
             Articulo.objects.exclude(estado=EstadoArticulo.OCULTO)
             .filter(pk=valor)
-            .only("id")
+            .only("id", "titulo")
             .first()
         )
         if articulo is None:
@@ -74,7 +75,7 @@ class EventoComercialSerializer(serializers.Serializer):
         return articulo
 
     def validate_contexto(self, contexto):
-        if contexto.keys() - {"pagina", "seccion", "filtros"}:
+        if contexto.keys() - {"pagina", "seccion", "filtros", "codigo"}:
             raise serializers.ValidationError("El contexto contiene campos no admitidos.")
         if len(json.dumps(contexto, separators=(",", ":"))) > 512:
             raise serializers.ValidationError("El contexto es demasiado grande.")
@@ -94,7 +95,25 @@ class EventoComercialSerializer(serializers.Serializer):
                 raise serializers.ValidationError(
                     "Enviá solo los nombres de los filtros admitidos."
                 )
+        if "codigo" in contexto:
+            codigo = contexto["codigo"]
+            if not isinstance(codigo, str) or not re.fullmatch(r"GR-[A-Z2-9]{4}", codigo):
+                raise serializers.ValidationError(
+                    "La referencia del tiquete no tiene el formato esperado."
+                )
         return contexto
 
-    def create(self, validated_data):
-        return EventoComercial.objects.create(**validated_data)
+    def validate(self, datos):
+        if "codigo" in datos["contexto"] and (
+            "articulo" not in datos
+            or datos["tipo"]
+            not in (
+                TipoEvento.CLIC_WHATSAPP,
+                TipoEvento.PEDIDO_VISITA,
+                TipoEvento.PEDIDO_COMPATIBILIDAD,
+            )
+        ):
+            raise serializers.ValidationError(
+                "La referencia debe corresponder a una consulta de un artículo."
+            )
+        return datos

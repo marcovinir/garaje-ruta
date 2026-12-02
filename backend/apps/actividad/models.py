@@ -134,3 +134,44 @@ class EventoComercial(models.Model):
 
     def __str__(self) -> str:
         return f"{self.get_tipo_display()} · {self.fecha}"
+
+
+class EstadoTiquete(models.TextChoices):
+    ABIERTO = "abierto", "Abierto"
+    NO_VENDIDO = "no_vendido", "No se vendió"
+    RESERVADO = "reservado", "Reservado"
+    VENDIDO = "vendido", "Vendido"
+    SIN_RESPUESTA = "sin_respuesta", "Sin respuesta"
+
+
+class Tiquete(models.Model):
+    codigo = models.CharField(max_length=7, unique=True)
+    articulo = models.ForeignKey(
+        Articulo, on_delete=models.SET_NULL, null=True, blank=True, related_name="tiquetes"
+    )
+    titulo_articulo = models.CharField(max_length=150, blank=True, default="")
+    estado = models.CharField(
+        max_length=13, choices=EstadoTiquete.choices, default=EstadoTiquete.ABIERTO
+    )
+    origen = models.JSONField(default=dict, blank=True)
+    dispositivo = models.CharField(max_length=10, choices=DispositivoEvento.choices)
+    creado_en = models.DateTimeField(auto_now_add=True, db_index=True)
+    cerrado_en = models.DateTimeField(null=True, blank=True)
+    cerrado_por = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="tiquetes_cerrados",
+    )
+    nombre = models.CharField(max_length=150, blank=True)
+    telefono = models.CharField(max_length=30, blank=True)
+    notas = models.TextField(blank=True)
+
+    class Meta:
+        db_table = "tiquete"
+        ordering = ["-creado_en", "-id"]
+        indexes = [models.Index(fields=["estado", "creado_en"], name="tiquete_estado_fecha")]
+
+    def __str__(self) -> str:
+        return self.codigo

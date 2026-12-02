@@ -11,7 +11,7 @@ export function RegistroEventosPublicos() {
       if (evento.type === "auxclick" && evento.button !== 1) return;
       if (!(evento.target instanceof Element)) return;
       const enlace = evento.target.closest<HTMLAnchorElement>('a[href^="https://wa.me/"]');
-      if (!enlace) return;
+      if (!enlace || enlace.dataset.registroWhatsapp === "propio") return;
 
       const { pagina, articulo } = paginaDeEvento(window.location.pathname);
       const enPie = enlace.closest("footer") !== null;

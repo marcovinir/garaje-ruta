@@ -1,3 +1,5 @@
+import type { MouseEvent } from "react";
+
 import type { AccionWhatsapp } from "@/shared/lib/eventos";
 import { enlaceWhatsapp } from "@/shared/lib/whatsapp";
 
@@ -6,6 +8,7 @@ type Props = ({ enlace: string } | { numero: string; titulo: string; url: string
   className?: string;
   secundario?: boolean;
   accion?: AccionWhatsapp;
+  alConsultar?: (evento: MouseEvent<HTMLAnchorElement>) => void;
 };
 
 /** Ícono de WhatsApp (Simple Icons, CC0), relleno con el color del texto. */
@@ -28,6 +31,14 @@ export function BotonWhatsapp(props: Props) {
     <a
       href={enlace}
       data-accion-whatsapp={props.accion}
+      data-registro-whatsapp={props.alConsultar ? "propio" : undefined}
+      onClick={props.alConsultar}
+      onAuxClick={
+        props.alConsultar &&
+        ((evento) => {
+          if (evento.button === 1) props.alConsultar?.(evento);
+        })
+      }
       target="_blank"
       rel="noopener noreferrer"
       className={`${colores} flex min-h-13 items-center justify-center gap-2.5 rounded-xl px-5 font-bold ${className}`}

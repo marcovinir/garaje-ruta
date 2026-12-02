@@ -145,6 +145,7 @@ function ContactoFicha({
       <BotonesWhatsappFicha
         numero={numero}
         tipo="auto"
+        articulo={ficha.id}
         datos={{
           ...comun,
           nombre: ficha.auto.nombre_vehiculo,
@@ -157,6 +158,7 @@ function ContactoFicha({
     <BotonesWhatsappFicha
       numero={numero}
       tipo="repuesto"
+      articulo={ficha.id}
       datos={{ ...comun, nombre: ficha.titulo, numeroParte: ficha.repuesto?.numero_parte }}
       compacto={compacto}
       soloCompatibilidad={soloCompatibilidad}

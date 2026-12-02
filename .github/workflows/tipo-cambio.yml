@@ -53,6 +53,9 @@ jobs:
         run: pip install -r requirements.txt
       - if: steps.base.outputs.lista == 'true'
         run: python manage.py actualizar_tipo_cambio
+      - name: Cerrar tiquetes de interés vencidos
+        if: steps.base.outputs.lista == 'true'
+        run: python manage.py cerrar_tiquetes_viejos
       - name: Avisar a Next que los precios en dólares cambiaron
         if: ${{ steps.base.outputs.lista == 'true' && env.REVALIDACION_SECRETO != '' }}
         run: |

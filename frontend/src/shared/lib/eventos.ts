@@ -30,7 +30,7 @@ type Seccion =
 
 type DatosEvento = {
   articulo?: number;
-  contexto?: { pagina?: Pagina; seccion?: Seccion; filtros?: string[] };
+  contexto?: { pagina?: Pagina; seccion?: Seccion; filtros?: string[]; codigo?: string };
 };
 
 export function paginaDeEvento(ruta: string): { pagina: Pagina; articulo?: number } {

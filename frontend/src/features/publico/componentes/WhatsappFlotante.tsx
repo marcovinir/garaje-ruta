@@ -1,7 +1,10 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import type { SyntheticEvent } from "react";
+import type { MouseEvent, SyntheticEvent } from "react";
+
+import { paginaDeEvento, registrarEvento } from "@/shared/lib/eventos";
+import { codigoDeTiquete } from "@/shared/lib/tiquetes";
 
 import { enlaceWhatsapp, enlaceWhatsappGeneral } from "@/shared/lib/whatsapp";
 
@@ -18,23 +21,39 @@ export function WhatsappFlotante({ numero }: { numero: string }) {
   const pathname = usePathname();
   const enFicha = FICHA.test(pathname);
   // El título se lee de la ficha al usar el enlace, cuando ya está pintada.
-  const completar = (e: SyntheticEvent<HTMLAnchorElement>) => {
+  const completar = (e: SyntheticEvent<HTMLAnchorElement>, registrar = false) => {
     const titulo = enFicha
       ? document.querySelector("[data-titulo-ficha]")?.textContent?.trim()
       : undefined;
     // Fuera de la ficha vuelve al general: al navegar sin recargar, React no reescribe el href.
+    const ubicacion = paginaDeEvento(pathname);
+    const { articulo } = ubicacion;
+    // Sin título el mensaje es el general y no lleva referencia: tampoco se abre un tiquete.
+    const codigo =
+      registrar && titulo && articulo !== undefined ? codigoDeTiquete(articulo) : undefined;
     e.currentTarget.href = titulo
-      ? enlaceWhatsapp(numero, titulo, window.location.origin + pathname)
+      ? enlaceWhatsapp(numero, titulo, window.location.origin + pathname, codigo)
       : enlaceWhatsappGeneral(numero);
+    if (registrar) {
+      registrarEvento("whatsapp_click", {
+        articulo,
+        contexto: { pagina: ubicacion.pagina, seccion: "flotante", codigo },
+      });
+    }
+  };
+  const alConsultar = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (e.type !== "auxclick" || e.button === 1) completar(e, true);
   };
 
   return (
     <a
       href={enlaceWhatsappGeneral(numero)}
       data-origen-whatsapp="flotante"
-      onClick={completar}
-      onFocus={completar}
-      onMouseEnter={completar}
+      data-registro-whatsapp="propio"
+      onClick={alConsultar}
+      onAuxClick={alConsultar}
+      onFocus={(e) => completar(e)}
+      onMouseEnter={(e) => completar(e)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Escribinos por WhatsApp"
