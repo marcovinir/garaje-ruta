@@ -183,6 +183,10 @@ export function BarraAcciones({
         ]
       : []),
     { etiqueta: "Texto para Marketplace", hacer: () => setMarketplace(true) },
+    {
+      etiqueta: "Imprimir etiqueta",
+      hacer: () => router.push(rutaPanel(`etiquetas?ids=${fila.id}`)),
+    },
     ...(puede("articulos.crear") ? [{ etiqueta: "Duplicar", hacer: () => duplicar.mutate() }] : []),
     ...(puede("articulos.eliminar")
       ? [{ etiqueta: "Eliminar", hacer: () => setEliminando(true) }]

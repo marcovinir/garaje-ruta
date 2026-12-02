@@ -60,7 +60,7 @@ export function MarcoPanel({ yo, children }: { yo: Yo; children: ReactNode }) {
     <div className="min-h-dvh md:flex">
       {/* Menú lateral: plegable en tablet, fijo en escritorio. */}
       <aside
-        className={`bg-tarjeta border-borde sticky top-0 hidden h-dvh shrink-0 flex-col gap-4 border-r p-3 md:flex ${
+        className={`bg-tarjeta border-borde sticky top-0 hidden h-dvh shrink-0 flex-col gap-4 border-r p-3 md:flex print:hidden ${
           plegado ? "w-20 lg:w-64" : "w-64"
         }`}
       >
@@ -122,7 +122,7 @@ export function MarcoPanel({ yo, children }: { yo: Yo; children: ReactNode }) {
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Barra superior del celular. */}
-        <header className="bg-tarjeta border-borde sticky top-0 z-20 flex items-center justify-between border-b px-4 py-2 md:hidden">
+        <header className="bg-tarjeta border-borde sticky top-0 z-20 flex items-center justify-between border-b px-4 py-2 md:hidden print:hidden">
           {/* eslint-disable-next-line @next/next/no-img-element -- SVG local */}
           <img
             src="/marca/logo-completo.svg"
@@ -142,7 +142,7 @@ export function MarcoPanel({ yo, children }: { yo: Yo; children: ReactNode }) {
         </header>
         <main
           id="contenido"
-          className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-28 md:px-6 md:pb-10"
+          className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-28 md:px-6 md:pb-10 print:max-w-none print:p-0"
         >
           {children}
         </main>
@@ -151,7 +151,7 @@ export function MarcoPanel({ yo, children }: { yo: Yo; children: ReactNode }) {
       {/* Navegación inferior del celular. */}
       <nav
         aria-label="Navegación del celular"
-        className="bg-tarjeta border-borde fixed inset-x-0 bottom-0 z-30 border-t pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="bg-tarjeta border-borde fixed inset-x-0 bottom-0 z-30 border-t pb-[env(safe-area-inset-bottom)] md:hidden print:hidden"
       >
         {mas ? (
           <ul id="menu-mas" className="border-borde flex flex-col gap-1 border-b p-2">

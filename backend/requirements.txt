@@ -5,3 +5,4 @@ dj-database-url>=2.3
 python-dotenv>=1.1
 cloudinary>=1.44
 requests>=2.32
+segno>=1.6,<2
