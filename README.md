@@ -10,9 +10,9 @@ Catálogo web y panel de administración para **Garaje Ruta**, un patio en Hered
 >
 > - **Panel:** [garajeruta.marcovinir.dev/gestion-garajeruta](https://garajeruta.marcovinir.dev/gestion-garajeruta)
 > - **Usuario:** `demo@garajeruta.test`
-> - **Clave:** `Demo-Garaje-2026`
+> - **Clave:** `5058kLNmbsB2`
 >
-> El usuario demo ve todo el panel pero no puede cambiar nada. Los datos de ejemplo se reinician los lunes y jueves (los usuarios invitados desde el panel se conservan).
+> El usuario demo ve todo el panel (salvo los datos de clientes que el patio anota en los tiquetes) pero no puede cambiar nada. Los datos de ejemplo se reinician los lunes y jueves (los usuarios invitados desde el panel se conservan).
 
 El patio publicaba todo en Facebook Marketplace. Este proyecto le da un canal propio:
 
@@ -43,12 +43,18 @@ Inicio, listados de autos y repuestos con filtros en la URL (se comparten por Wh
 - **Listado:** tarjetas en el celular y tabla en escritorio, con filtros en la URL.
 - **Acciones rápidas:** «Vendido» o «Vendí 1», reservar, ocultar, duplicar, eliminar y compartir. Las que cambian la web o las ventas piden confirmación, y la venta se puede deshacer desde el aviso.
 - **Formulario de autos y repuestos:** las fotos se comprimen en el navegador y suben directo a Cloudinary, se reordenan y la primera es la principal.
-- **Usuarios** con roles (admin, colaborador y demo de solo lectura) e invitación por correo; **configuración** del negocio (WhatsApp, dirección, horario) y **catálogos**.
+- **Tiquetes de interés:** cada consulta por WhatsApp desde una ficha lleva un código (`GR-7K2Q`) en el mensaje y abre un tiquete. Desde el panel se busca por ese código y se cierra como «No se vendió», «Reservado» o «Vendido» sin ir al inventario. El menú muestra un contador de abiertos y los que pasan 7 días sin respuesta se cierran solos.
+- **Historial** de cambios (quién cambió qué y cuándo) y **reportes**: ventas por mes, días promedio en venta, lo más visto y lo más consultado (las consultas nunca se cuentan como ventas).
+- **Texto para Facebook Marketplace:** casillas, descripción lista para pegar y fotos para bajar. Marketplace no tiene API para publicar, así que se copia y pega.
+- **Etiquetas con QR** para el parabrisas (una por hoja carta) o el estante (seis por hoja), que llevan a la ficha.
+- **Usuarios** con roles (admin, colaborador y demo de solo lectura) e invitación por correo; **configuración** del negocio (WhatsApp, dirección, horario) y **catálogos**. Modo oscuro.
 
 |            | Celular (360 px)                                                                                         | Escritorio (1280 px)                                                                                          |
 | ---------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | Listado    | <img src="docs/capturas/panel-listado-360.jpg" width="180" alt="Listado del panel en el celular">        | <img src="docs/capturas/panel-listado-1280.jpg" width="480" alt="Tabla de artículos del panel en escritorio"> |
 | Formulario | <img src="docs/capturas/panel-formulario-360.jpg" width="180" alt="Formulario de un auto en el celular"> | <img src="docs/capturas/panel-formulario-1280.jpg" width="480" alt="Formulario de un auto en escritorio">     |
+| Tiquetes   | <img src="docs/capturas/panel-tiquetes-360.jpg" width="180" alt="Tiquetes de interés en el celular">     | <img src="docs/capturas/panel-tiquetes-1280.jpg" width="480" alt="Tiquetes de interés en escritorio">         |
+| Reportes   | <img src="docs/capturas/panel-reportes-360.jpg" width="180" alt="Reportes en el celular">                | <img src="docs/capturas/panel-reportes-1280.jpg" width="480" alt="Reportes en escritorio">                    |
 
 ## Arquitectura
 
@@ -139,7 +145,7 @@ npm run dev                                                 # http://localhost:3
 npm test
 ```
 
-En desarrollo, `sembrar` crea `admin@garajeruta.test` y `colaborador@garajeruta.test` con la clave local `Local-Garaje-2026`, y el demo con `Demo-Garaje-2026`. Fuera de desarrollo exige `SEMILLA_PASSWORD` (secreta) y nunca usa la clave local.
+En desarrollo, `sembrar` crea `admin@garajeruta.test` y `colaborador@garajeruta.test` con la clave local `Local-Garaje-2026`, y el demo con `Demo-Garaje-2026` (en producción el demo usa la clave pública de arriba). Fuera de desarrollo exige `SEMILLA_PASSWORD` (secreta) y nunca usa la clave local.
 
 Para ver las fotos de ejemplo en local, poné `CLOUDINARY_URL` en `backend/.env` y `NEXT_PUBLIC_CLOUDINARY_CLOUD` en `frontend/.env.local`.
 
@@ -154,3 +160,7 @@ docker compose exec -e REVALIDACION_SECRETO=<el mismo> -e FRONTEND_URL=http://ho
 **Capturas de este README:** `frontend/e2e/capturas.spec.ts`, que se corre a mano con `CAPTURAS=1` (instrucciones en el archivo).
 
 La hoja de ruta está en la issue [#1](https://github.com/marcovinir/garaje-ruta/issues/1) y el diseño en [`docs/superpowers/specs/`](docs/superpowers/specs/).
+
+## Licencia
+
+[MIT](LICENSE) © 2026 Marco Vincio Rojas Peña. Las fotos de ejemplo y los datos del negocio son ficticios.
