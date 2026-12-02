@@ -22,8 +22,19 @@ async function capturar(page: Page, nombre: string, ruta: string, listo: () => P
     await page.setViewportSize({ width: ancho, height: alto });
     await page.goto(ruta);
     await listo();
-    // Que carguen las fotos visibles antes de la captura.
-    await page.waitForLoadState("networkidle");
+    // Que carguen las fotos visibles antes de la captura (el panel nunca deja la red quieta:
+    // `networkidle` no sirve).
+    await page.waitForFunction(
+      () =>
+        [...document.images]
+          .filter((img) => {
+            const caja = img.getBoundingClientRect();
+            return caja.bottom > 0 && caja.top < innerHeight && caja.width > 0;
+          })
+          .every((img) => img.complete && img.naturalWidth > 0),
+      undefined,
+      { timeout: 20_000 },
+    );
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({
       path: `${CARPETA}/${nombre}-${ancho}.jpg`,
@@ -55,5 +66,11 @@ test("@capturas panel: listado y formulario", async ({ page, request }) => {
   );
   await capturar(page, "panel-formulario", `${RUTA_PANEL}/articulos/${id}`, () =>
     expect(page.getByLabel("Título", { exact: true })).toHaveValue(auto.titulo),
+  );
+  await capturar(page, "panel-tiquetes", `${RUTA_PANEL}/tiquetes`, () =>
+    expect(page.getByRole("article").first()).toBeVisible(),
+  );
+  await capturar(page, "panel-reportes", `${RUTA_PANEL}/reportes`, () =>
+    expect(page.getByRole("heading", { name: "Ventas por mes" })).toBeVisible(),
   );
 });
