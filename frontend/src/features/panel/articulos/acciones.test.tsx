@@ -243,7 +243,7 @@ describe("acciones rápidas", () => {
     await waitFor(() => expect(router.push).toHaveBeenCalledWith("/panel/articulos/777"));
   });
 
-  it("el colaborador no puede eliminar y el demo solo puede sacar el texto para Marketplace", async () => {
+  it("el colaborador no puede eliminar y el demo solo saca el texto para Marketplace y la etiqueta", async () => {
     const { unmount } = renderPanel(<PaginaArticulos />, { usuario: "colaborador" });
     const card = await tarjeta("Toyota Corolla 2015");
     await abrirMas(card);
@@ -256,7 +256,7 @@ describe("acciones rápidas", () => {
       within(tarjetaDemo)
         .getAllByRole("listitem")
         .map((li) => li.textContent),
-    ).toEqual(["Texto para Marketplace"]);
+    ).toEqual(["Texto para Marketplace", "Imprimir etiqueta"]);
     expect(within(tarjetaDemo).queryByRole("button", { name: "Vendido" })).not.toBeInTheDocument();
   });
 });

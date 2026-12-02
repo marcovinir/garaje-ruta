@@ -60,6 +60,9 @@ function Contenido({ id }: { id: number }) {
             <button type="button" className={BOTON_SECUNDARIO} onClick={() => setMarketplace(true)}>
               Texto para Marketplace
             </button>
+            <Link href={rutaPanel(`etiquetas?ids=${d.id}`)} className={BOTON_SECUNDARIO}>
+              Imprimir etiqueta
+            </Link>
             {puede("historial.ver") && (
               <Link href={rutaPanel("historial?articulo=" + d.id)} className={BOTON_SECUNDARIO}>
                 Ver historial

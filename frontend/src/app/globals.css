@@ -191,3 +191,28 @@ body:has(> header [role="combobox"][aria-expanded="true"]) [data-origen-whatsapp
     }
   }
 }
+
+/* Etiquetas con QR (#148): hoja carta; el menú del panel no se imprime. */
+@media print {
+  @page {
+    size: letter;
+    margin: 10mm;
+  }
+  html,
+  body {
+    background: white !important;
+  }
+  .etiqueta {
+    break-inside: avoid;
+    print-color-adjust: exact;
+  }
+  .etiqueta-grande {
+    min-height: 255mm;
+    justify-content: center;
+    break-after: page;
+  }
+  .etiqueta-chica {
+    height: 82mm;
+    justify-content: center;
+  }
+}

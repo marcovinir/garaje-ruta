@@ -55,16 +55,24 @@ export function PaginaArticulos() {
       <EncabezadoPagina
         titulo="Artículos"
         acciones={
-          puede("articulos.crear") ? (
-            <>
-              <Link href={rutaPanel("articulos/nuevo?tipo=auto")} className={BOTON_PRIMARIO}>
-                Nuevo auto
-              </Link>
-              <Link href={rutaPanel("articulos/nuevo?tipo=repuesto")} className={BOTON_SECUNDARIO}>
-                Nuevo repuesto
-              </Link>
-            </>
-          ) : null
+          <>
+            <Link href={rutaPanel("etiquetas")} className={BOTON_SECUNDARIO}>
+              Etiquetas QR
+            </Link>
+            {puede("articulos.crear") ? (
+              <>
+                <Link href={rutaPanel("articulos/nuevo?tipo=auto")} className={BOTON_PRIMARIO}>
+                  Nuevo auto
+                </Link>
+                <Link
+                  href={rutaPanel("articulos/nuevo?tipo=repuesto")}
+                  className={BOTON_SECUNDARIO}
+                >
+                  Nuevo repuesto
+                </Link>
+              </>
+            ) : null}
+          </>
         }
       />
       <AvisoTipoCambio />
