@@ -54,10 +54,10 @@ def test_historial_guarda_detalle_y_ordena_recientes_primero(db):
 
 def test_tipo_cambio_vigente_es_el_mas_reciente(db):
     TipoCambio.objects.create(
-        fecha=date(2026, 11, 20), compra=Decimal("503.10"), venta=Decimal("509.40"), fuente="bccr"
+        fecha=date(2026, 11, 20), compra=Decimal("503.10"), venta=Decimal("509.40"), fuente="open.er-api.com"
     )
     TipoCambio.objects.create(
-        fecha=date(2026, 11, 23), compra=Decimal("504.00"), venta=Decimal("510.25"), fuente="bccr"
+        fecha=date(2026, 11, 23), compra=Decimal("504.00"), venta=Decimal("510.25"), fuente="open.er-api.com"
     )
     assert TipoCambio.vigente().venta == Decimal("510.25")
 

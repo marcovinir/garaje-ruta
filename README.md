@@ -81,7 +81,7 @@ El rewrite de `/api/v1/*` hace que el navegador vea un solo dominio: la cookie d
 - **Fotos firmadas directo a Cloudinary.** Django firma la subida y el navegador sube la foto ya comprimida, sin pasar por la función de Vercel (límite de 4,5 MB por petición). Quitar una foto mientras sube cancela la subida.
 - **Modelo en 3FN.** Artículo con subtipos auto y repuesto, catálogos (marcas, modelos, carrocerías, equipamiento, categorías de piezas en árbol), compatibilidad de repuestos por modelo y rango de años, ventas, vistas diarias e historial de cambios. Las tablas de historial y vistas existen desde el principio para no migrar después.
 - **Permisos por código y ruta del panel configurable.** Cada vista exige permisos (`articulos.editar`, `ventas.registrar`…) que se asignan a roles. El panel vive en una ruta que se elige al desplegar (`NEXT_PUBLIC_PANEL_RUTA`): `/panel` responde 404 y el panel lleva `X-Robots-Tag: noindex`. Esto solo reduce el ruido de bots; la seguridad son los permisos de la API.
-- **Precio en dólares con tipo de cambio diario.** El precio se guarda en colones. Un workflow diario guarda el tipo de cambio y la web muestra el equivalente con su fuente. El del Banco Central queda pendiente ([#47](https://github.com/marcovinir/garaje-ruta/issues/47)); mientras tanto se usa [ExchangeRate-API](https://www.exchangerate-api.com) (open.er-api.com).
+- **Precio en dólares con tipo de cambio diario.** El precio se guarda en colones. Un workflow diario guarda el tipo de cambio y la web muestra el equivalente con su fuente. La fuente es [ExchangeRate-API](https://www.exchangerate-api.com) (open.er-api.com), una tasa de mercado; por eso el precio en dólares se muestra como aproximado y redondeado.
 - **Límites de peticiones.** Login 10 por minuto y API pública 120 por minuto por IP, detrás del proxy de Vercel (`NUM_PROXIES=1`, probado en producción). El servidor de Next se identifica con un encabezado secreto y no cuenta para el límite.
 
 ## Pruebas
@@ -119,9 +119,8 @@ En el CI, Accesibilidad ≥ 90 y SEO ≥ 95 bloquean el PR; Rendimiento y Buenas
 
 - **Supabase gratis se pausa** tras una semana sin uso. El resembrado de lunes y jueves lo mantiene activo.
 - **Workflows programados:** en un repo público, GitHub los desactiva tras 60 días sin actividad. Si pasa, se reactivan desde _Actions_ (o con cualquier commit).
-- **El reinicio de lunes y jueves borra los usuarios invitados** desde el panel; el admin, el colaborador y el demo se conservan, igual que la configuración del negocio.
+- **El reinicio de lunes y jueves borra los usuarios invitados** desde el panel (y sus tiquetes e historial); el admin, el colaborador y el demo se vuelven a crear, y la configuración del negocio se conserva.
 - **Funciones frías de Vercel:** la primera petición después de un rato sin visitas tarda más.
-- **Tipo de cambio:** el oficial del BCCR queda pendiente en [#47](https://github.com/marcovinir/garaje-ruta/issues/47).
 - **Solo 17 modelos tienen foto propia:** los autos de ejemplo se reparten entre ellos para que la foto coincida con la ficha (ver [`docs/fotos-ejemplo.md`](docs/fotos-ejemplo.md)).
 
 ## Desarrollo local

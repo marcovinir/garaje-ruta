@@ -102,7 +102,7 @@ ALMACEN_FOTOS = os.environ.get("ALMACEN_FOTOS", "apps.articulos.fotos.AlmacenClo
 REVALIDACION_SECRETO = os.environ.get("REVALIDACION_SECRETO", "")
 REVALIDADOR = "apps.comun.revalidacion.RevalidadorHttp"
 
-# Fuentes del tipo de cambio, en orden (el BCCR se agregará al inicio).
+# Fuentes del tipo de cambio, en orden (se usa la primera que responda).
 TIPO_CAMBIO_PROVEEDORES = ["apps.actividad.tipo_cambio.OpenErApi"]
 
 # Next se identifica con X-Servidor-Next para no agotar el límite por IP (vacío = nadie).

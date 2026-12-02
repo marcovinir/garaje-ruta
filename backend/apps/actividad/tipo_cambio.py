@@ -1,8 +1,8 @@
 """Fuentes del tipo de cambio del dólar en colones.
 
-El BCCR (oficial) queda como issue aparte: su servicio web respondió 503 y su documentación 404
-(revisado 2026-11-24). Cuando esté, se agrega `ProveedorBccr` al inicio de
-`settings.TIPO_CAMBIO_PROVEEDORES` sin tocar lo demás.
+Se usa open.er-api.com (tasa de mercado, sin clave). El BCCR se descartó: su servicio web
+respondió 503 y su documentación 404 (2026-11-24), y la web aclara que el precio en dólares
+es aproximado. Otra fuente se agregaría en `settings.TIPO_CAMBIO_PROVEEDORES`.
 """
 
 from decimal import ROUND_HALF_UP, Decimal
