@@ -12,7 +12,7 @@ Catálogo web y panel de administración para **Garaje Ruta**, un patio en Hered
 > - **Usuario:** `demo@garajeruta.test`
 > - **Clave:** `Demo-Garaje-2026`
 >
-> El usuario demo ve todo el panel pero no puede cambiar nada. Los datos de ejemplo se reinician los lunes y jueves (los usuarios invitados desde el panel se borran).
+> El usuario demo ve todo el panel pero no puede cambiar nada. Los datos de ejemplo se reinician los lunes y jueves (los usuarios invitados desde el panel se conservan).
 
 El patio publicaba todo en Facebook Marketplace. Este proyecto le da un canal propio:
 
@@ -119,7 +119,7 @@ En el CI, Accesibilidad ≥ 90 y SEO ≥ 95 bloquean el PR; Rendimiento y Buenas
 
 - **Supabase gratis se pausa** tras una semana sin uso. El resembrado de lunes y jueves lo mantiene activo.
 - **Workflows programados:** en un repo público, GitHub los desactiva tras 60 días sin actividad. Si pasa, se reactivan desde _Actions_ (o con cualquier commit).
-- **El reinicio de lunes y jueves borra los usuarios invitados** desde el panel (y sus tiquetes e historial); el admin, el colaborador y el demo se vuelven a crear, y la configuración del negocio se conserva.
+- **El reinicio de lunes y jueves vuelve a los datos de ejemplo:** borra los artículos con sus ventas, tiquetes e historial. El admin, los usuarios invitados desde el panel y la configuración del negocio se conservan; el colaborador y el demo de ejemplo se recrean.
 - **Funciones frías de Vercel:** la primera petición después de un rato sin visitas tarda más.
 - **Solo 17 modelos tienen foto propia:** los autos de ejemplo se reparten entre ellos para que la foto coincida con la ficha (ver [`docs/fotos-ejemplo.md`](docs/fotos-ejemplo.md)).
 
