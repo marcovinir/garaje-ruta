@@ -9,7 +9,7 @@ export function EncabezadoPagina({ titulo, descripcion, acciones }: Props) {
         <h1 className="titulo text-3xl sm:text-4xl">{titulo}</h1>
         {descripcion ? <p className="text-tinta-suave">{descripcion}</p> : null}
       </div>
-      {acciones ? <div className="flex flex-wrap gap-2">{acciones}</div> : null}
+      {acciones ? <div className="flex flex-wrap items-center gap-2">{acciones}</div> : null}
     </header>
   );
 }
