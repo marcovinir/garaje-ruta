@@ -9,9 +9,14 @@ export function enlaceWhatsappGeneral(numero: string): string {
   return enlaceMensaje(numero, mensaje);
 }
 
-export function enlaceWhatsapp(numero: string, titulo: string, urlArticulo: string): string {
+export function enlaceWhatsapp(
+  numero: string,
+  titulo: string,
+  urlArticulo: string,
+  referencia?: string,
+): string {
   const mensaje = `Hola, me interesa: ${titulo} – ${urlArticulo}`;
-  return enlaceMensaje(numero, mensaje);
+  return enlaceMensaje(numero, conReferencia(mensaje, referencia));
 }
 
 type ContextoWhatsapp = { url: string; referencia?: string };
@@ -26,11 +31,15 @@ export type RepuestoWhatsapp = ContextoWhatsapp & {
   numeroParte?: string;
 };
 
+function conReferencia(mensaje: string, referencia?: string): string {
+  const codigo = referencia?.trim();
+  return codigo ? mensaje + "\nReferencia: " + codigo : mensaje;
+}
+
 function enlaceContextual(numero: string, mensaje: string, contexto: ContextoWhatsapp): string {
-  const referencia = contexto.referencia?.trim();
   return enlaceMensaje(
     numero,
-    [mensaje, contexto.url, ...(referencia ? [`Referencia: ${referencia}`] : [])].join("\n"),
+    conReferencia([mensaje, contexto.url].join("\n"), contexto.referencia),
   );
 }
 

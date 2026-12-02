@@ -9,6 +9,7 @@ from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from .serializers_eventos import EventoComercialSerializer
+from .tiquetes import guardar_evento
 
 MAX_CUERPO_EVENTO = 1024
 
@@ -43,5 +44,8 @@ class EventosView(APIView):
     def post(self, request):
         evento = EventoComercialSerializer(data=request.data)
         evento.is_valid(raise_exception=True)
-        evento.save()
-        return Response(status=204)
+        tiquete = guardar_evento(evento.validated_data)
+        respuesta = Response(status=204)
+        if tiquete is not None:
+            respuesta["X-Tiquete-Codigo"] = tiquete.codigo
+        return respuesta

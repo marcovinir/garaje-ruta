@@ -11,7 +11,14 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.text import slugify
 
-from apps.actividad.models import AccionHistorial, HistorialCambio, TipoCambio, Venta, VistaDiaria
+from apps.actividad.models import (
+    AccionHistorial,
+    HistorialCambio,
+    TipoCambio,
+    Tiquete,
+    Venta,
+    VistaDiaria,
+)
 from apps.articulos.models import (
     Articulo,
     Auto,
@@ -92,6 +99,8 @@ class Command(BaseCommand):
     # --- Limpieza ---------------------------------------------------------------------------
 
     def _borrar(self) -> None:
+        # Sin su artículo un tiquete ya no se puede atender.
+        Tiquete.objects.all().delete()
         HistorialCambio.objects.all().delete()
         VistaDiaria.objects.all().delete()
         Venta.objects.all().delete()
