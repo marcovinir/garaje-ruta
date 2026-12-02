@@ -16,6 +16,13 @@ export const SECCIONES: Seccion[] = [
       "M3 13l2-6a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 6v5h-3m-12 0H3v-5m4 5a2 2 0 1 0 0-.01M17 18a2 2 0 1 0 0-.01M3 13h18",
   },
   {
+    etiqueta: "Tiquetes",
+    subruta: "tiquetes",
+    permiso: "tiquetes.ver",
+    icono:
+      "M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4zM14 6v2m0 3v2m0 3v2",
+  },
+  {
     etiqueta: "Historial",
     subruta: "historial",
     permiso: "historial.ver",

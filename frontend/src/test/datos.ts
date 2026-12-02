@@ -4,7 +4,7 @@ import type { Catalogos, FotoApi } from "@/shared/api/tipos";
 export type Rol = "admin" | "colaborador" | "demo";
 
 // Igual que backend/apps/cuentas/permisos.py.
-const DEMO = ["articulos.ver", "reportes.ver", "historial.ver"];
+const DEMO = ["articulos.ver", "reportes.ver", "historial.ver", "tiquetes.ver"];
 const COLABORADOR = [
   ...DEMO,
   "articulos.crear",
@@ -12,6 +12,7 @@ const COLABORADOR = [
   "articulos.cambiar_estado",
   "ventas.registrar",
   "catalogos.agregar",
+  "tiquetes.atender",
 ];
 const ADMIN = [
   ...COLABORADOR,

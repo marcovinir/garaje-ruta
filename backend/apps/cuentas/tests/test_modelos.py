@@ -35,7 +35,7 @@ def test_colaborador_no_borra_ni_gestiona_usuarios(db):
 
 def test_demo_solo_lee(db):
     d = Usuario.objects.crear_usuario("d@x.test", "D", "X", "demo")
-    assert d.codigos_permiso() == {"articulos.ver", "reportes.ver", "historial.ver"}
+    assert d.codigos_permiso() == {"articulos.ver", "reportes.ver", "historial.ver", "tiquetes.ver"}
 
 
 def test_create_user_usa_colaborador_por_defecto(db):

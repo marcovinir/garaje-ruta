@@ -27,6 +27,7 @@ export const manejadoresBase = [
   }),
   http.get("*/api/v1/catalogos/", () => HttpResponse.json(CATALOGOS)),
   http.get("*/api/v1/tipo-cambio/", () => HttpResponse.json(TIPO_CAMBIO)),
+  http.get("*/api/v1/panel/tiquetes/resumen/", () => HttpResponse.json({ abiertos: 0 })),
   http.get("*/api/v1/panel/articulos/", () =>
     HttpResponse.json({ count: FILAS.length, next: null, previous: null, results: FILAS }),
   ),

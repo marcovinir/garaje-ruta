@@ -16,6 +16,8 @@ USUARIOS_GESTIONAR = "usuarios.gestionar"
 CONFIGURACION_EDITAR = "configuracion.editar"
 REPORTES_VER = "reportes.ver"
 HISTORIAL_VER = "historial.ver"
+TIQUETES_VER = "tiquetes.ver"
+TIQUETES_ATENDER = "tiquetes.atender"
 
 DESCRIPCIONES_PERMISO: dict[str, str] = {
     ARTICULOS_VER: "Ver los artículos en el panel",
@@ -30,6 +32,8 @@ DESCRIPCIONES_PERMISO: dict[str, str] = {
     CONFIGURACION_EDITAR: "Editar los datos del negocio",
     REPORTES_VER: "Ver los reportes",
     HISTORIAL_VER: "Ver el historial de cambios",
+    TIQUETES_VER: "Ver los tiquetes de interés",
+    TIQUETES_ATENDER: "Cerrar los tiquetes de interés y anotar sus datos",
 }
 
 DESCRIPCIONES_ROL: dict[str, str] = {
@@ -49,6 +53,8 @@ PERMISOS_POR_ROL: dict[str, set[str]] = {
         CATALOGOS_AGREGAR,
         REPORTES_VER,
         HISTORIAL_VER,
+        TIQUETES_VER,
+        TIQUETES_ATENDER,
     },
-    ROL_DEMO: {ARTICULOS_VER, REPORTES_VER, HISTORIAL_VER},
+    ROL_DEMO: {ARTICULOS_VER, REPORTES_VER, HISTORIAL_VER, TIQUETES_VER},
 }
