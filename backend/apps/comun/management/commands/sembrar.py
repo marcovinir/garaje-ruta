@@ -109,7 +109,10 @@ class Command(BaseCommand):
         Marca.objects.all().delete()
         CategoriaPieza.objects.filter(padre__isnull=False).delete()
         TipoCambio.objects.all().delete()
-        Usuario.objects.exclude(email=semillas.ADMIN_EMAIL).delete()
+        # Solo el colaborador y el demo de ejemplo se recrean (así el demo recupera su clave
+        # pública); los usuarios invitados desde el panel se conservan.
+        semilla = [email for email, *_ in semillas.USUARIOS if email != semillas.ADMIN_EMAIL]
+        Usuario.objects.filter(email__in=semilla).delete()
 
     # --- Catálogos y usuarios -------------------------------------------------------------
 

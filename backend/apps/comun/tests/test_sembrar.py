@@ -86,11 +86,14 @@ def test_sembrar_reiniciar_regenera(db):
     sembrar()
     admin_id = Usuario.objects.get(email="admin@garajeruta.test").id
     ventas = Venta.objects.count()
+    invitado = Usuario.objects.crear_usuario("amigo@x.test", "Amigo", "X", "admin", activo=True)
     sembrar("--reiniciar")
     assert Articulo.objects.count() == 120
     assert Venta.objects.count() == ventas
     assert Usuario.objects.get(email="admin@garajeruta.test").id == admin_id
-    assert Usuario.objects.count() == 3
+    # El invitado desde el panel sigue ahí; colaborador y demo se recrean.
+    assert Usuario.objects.filter(pk=invitado.pk, is_active=True).exists()
+    assert Usuario.objects.count() == 4
 
 
 def test_clave_del_admin_separada_de_la_del_demo(db, monkeypatch):
