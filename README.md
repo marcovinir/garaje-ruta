@@ -163,4 +163,4 @@ La hoja de ruta está en la issue [#1](https://github.com/marcovinir/garaje-ruta
 
 ## Licencia
 
-[MIT](LICENSE) © 2026 Marco Vincio Rojas Peña. Las fotos de ejemplo y los datos del negocio son ficticios.
+[MIT](LICENSE) © 2026 Marco Vinicio Rojas Peña. Las fotos de ejemplo y los datos del negocio son ficticios.
