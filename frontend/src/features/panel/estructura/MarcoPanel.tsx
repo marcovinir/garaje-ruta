@@ -6,6 +6,7 @@ import { type ReactNode, useState } from "react";
 
 import { type Yo, useLogout } from "../auth/api";
 import { rutaPanel } from "../rutaPanel";
+import { ContadorTiquetes } from "../tiquetes/ContadorTiquetes";
 import { InterruptorTema } from "../ui/InterruptorTema";
 import { ICONO_MAS, ICONO_NUEVO, ICONO_SALIR, SECCIONES, type Seccion } from "./secciones";
 
@@ -44,6 +45,8 @@ export function MarcoPanel({ yo, children }: { yo: Yo; children: ReactNode }) {
   const secciones = SECCIONES.filter((s) => yo.permisos.includes(s.permiso));
   const puedeCrear = yo.permisos.includes("articulos.crear");
   const nuevoActual = pathname === rutaPanel("articulos/nuevo");
+  // En el celular los tiquetes van en la barra de abajo: es donde llegan los WhatsApp.
+  const tiquetes = secciones.find((s) => s.subruta === "tiquetes");
 
   const salir = (
     <button
@@ -103,8 +106,18 @@ export function MarcoPanel({ yo, children }: { yo: Yo; children: ReactNode }) {
                     : "text-tinta-suave hover:bg-campo hover:text-tinta"
                 }`}
               >
-                <Icono trazo={s.icono} />
+                <span className="relative">
+                  <Icono trazo={s.icono} />
+                  {s.subruta === "tiquetes" && plegado ? (
+                    <ContadorTiquetes className="absolute -top-2 -right-2 lg:hidden" />
+                  ) : null}
+                </span>
                 <span className={plegado ? "md:sr-only lg:not-sr-only" : ""}>{s.etiqueta}</span>
+                {s.subruta === "tiquetes" ? (
+                  <ContadorTiquetes
+                    className={`ml-auto ${plegado ? "hidden lg:inline-flex" : ""}`}
+                  />
+                ) : null}
               </Link>
             );
           })}
@@ -156,7 +169,7 @@ export function MarcoPanel({ yo, children }: { yo: Yo; children: ReactNode }) {
         {mas ? (
           <ul id="menu-mas" className="border-borde flex flex-col gap-1 border-b p-2">
             {secciones
-              .filter((s) => s.subruta !== "articulos")
+              .filter((s) => s.subruta !== "articulos" && s.subruta !== "tiquetes")
               .map((s) => (
                 <li key={s.subruta}>
                   <Link
@@ -173,7 +186,7 @@ export function MarcoPanel({ yo, children }: { yo: Yo; children: ReactNode }) {
             <li>{salir}</li>
           </ul>
         ) : null}
-        <ul className="grid grid-cols-3">
+        <ul className={`grid ${tiquetes ? "grid-cols-4" : "grid-cols-3"}`}>
           <li>
             <Link
               href={rutaPanel("articulos")}
@@ -184,6 +197,21 @@ export function MarcoPanel({ yo, children }: { yo: Yo; children: ReactNode }) {
               Artículos
             </Link>
           </li>
+          {tiquetes ? (
+            <li>
+              <Link
+                href={rutaPanel("tiquetes")}
+                aria-current={esActual(pathname, tiquetes) ? "page" : undefined}
+                className="aria-[current=page]:text-rojo-oscuro text-tinta-suave flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-semibold"
+              >
+                <span className="relative">
+                  <Icono trazo={tiquetes.icono} />
+                  <ContadorTiquetes className="absolute -top-2 -right-3" />
+                </span>
+                Tiquetes
+              </Link>
+            </li>
+          ) : null}
           <li>
             {puedeCrear ? (
               <Link
