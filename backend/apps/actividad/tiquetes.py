@@ -1,10 +1,25 @@
+from datetime import timedelta
 from secrets import choice
 
 from django.db import transaction
+from django.utils import timezone
 
 from .models import EventoComercial, TipoEvento, Tiquete
 
 ALFABETO = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+# Antibasura: el endpoint de eventos es público. Pasado el tope la consulta igual queda como
+# evento (cuenta en reportes), pero no abre otro tiquete que llene el panel.
+TOPE_POR_ARTICULO_HORA = 10
+TOPE_TOTAL_HORA = 120
+
+
+def hay_cupo(articulo) -> bool:
+    hace_una_hora = timezone.now() - timedelta(hours=1)
+    recientes = Tiquete.objects.filter(creado_en__gte=hace_una_hora)
+    return (
+        recientes.filter(articulo=articulo).count() < TOPE_POR_ARTICULO_HORA
+        and recientes.count() < TOPE_TOTAL_HORA
+    )
 
 
 def generar_codigo():
@@ -26,6 +41,11 @@ def guardar_evento(datos):
         "origen": evento.contexto,
         "dispositivo": evento.dispositivo,
     }
+    existente = Tiquete.objects.filter(codigo=codigo).only("articulo_id").first()
+    if existente is not None and existente.articulo_id == art.pk:
+        return existente
+    if not hay_cupo(art):
+        return None
     tiquete, nuevo = Tiquete.objects.select_for_update().get_or_create(
         codigo=codigo, defaults=campos
     )

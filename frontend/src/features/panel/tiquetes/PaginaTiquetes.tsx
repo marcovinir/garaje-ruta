@@ -181,7 +181,12 @@ function DetalleTiquete({ tiquete: t, alCerrar }: { tiquete: Tiquete; alCerrar: 
   const qc = useQueryClient();
   const { avisar } = useAvisos();
   const editable = puede("tiquetes.atender");
-  const [datos, setDatos] = useState({ nombre: t.nombre, telefono: t.telefono, notas: t.notas });
+  const [datos, setDatos] = useState({
+    nombre: t.nombre ?? "",
+    telefono: t.telefono ?? "",
+    notas: t.notas ?? "",
+  });
+  const ocultos = t.nombre === null;
   const guardar = useMutation({
     mutationFn: () => tiquetesApi.anotar(t.id, datos),
     onSuccess: () => {
@@ -235,19 +240,26 @@ function DetalleTiquete({ tiquete: t, alCerrar }: { tiquete: Tiquete; alCerrar: 
             </Link>
           ) : null}
         </div>
-        {campo("nombre", "Nombre")}
-        {campo("telefono", "Teléfono", "tel")}
-        <Campo id={`notas-${t.id}`} etiqueta="Notas">
-          <textarea
-            id={`notas-${t.id}`}
-            rows={3}
-            maxLength={2000}
-            value={datos.notas}
-            readOnly={!editable}
-            onChange={(e) => setDatos((d) => ({ ...d, notas: e.target.value }))}
-            className={CAMPO}
-          />
-        </Campo>
+        {ocultos ? (
+          <p className="text-tinta-suave text-sm">
+            Los datos del cliente (nombre, teléfono y notas) no se muestran en esta cuenta.
+          </p>
+        ) : null}
+        {ocultos ? null : campo("nombre", "Nombre")}
+        {ocultos ? null : campo("telefono", "Teléfono", "tel")}
+        {ocultos ? null : (
+          <Campo id={`notas-${t.id}`} etiqueta="Notas">
+            <textarea
+              id={`notas-${t.id}`}
+              rows={3}
+              maxLength={2000}
+              value={datos.notas}
+              readOnly={!editable}
+              onChange={(e) => setDatos((d) => ({ ...d, notas: e.target.value }))}
+              className={CAMPO}
+            />
+          </Campo>
+        )}
         <div className="flex flex-wrap justify-end gap-3">
           <button type="button" className={BOTON_SECUNDARIO} onClick={alCerrar}>
             {editable ? "Cancelar" : "Cerrar"}

@@ -164,3 +164,12 @@ def test_conflictos(db):
     )
     # Un 409 no deja el tiquete a medias.
     assert Tiquete.objects.get(codigo="GR-VEND").estado == "abierto"
+
+
+def test_el_demo_no_ve_los_datos_del_cliente(db):
+    tiquete(crear_auto(), nombre="Ana", telefono="8888-0000", notas="Viene el sábado")
+    visto = cliente("demo").get(URL).json()["results"][0]
+    assert (visto["nombre"], visto["telefono"], visto["notas"]) == (None, None, None)
+    assert visto["codigo"] == "GR-7K2Q"
+    admin = cliente("admin").get(URL).json()["results"][0]
+    assert (admin["nombre"], admin["telefono"]) == ("Ana", "8888-0000")

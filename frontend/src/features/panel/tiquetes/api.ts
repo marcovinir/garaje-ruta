@@ -19,9 +19,10 @@ export type Tiquete = {
   cerrado_por: { id: number; nombre: string } | null;
   seccion: string;
   dispositivo: "celular" | "escritorio";
-  nombre: string;
-  telefono: string;
-  notas: string;
+  /** null para quien no atiende tiquetes (la cuenta demo es pública). */
+  nombre: string | null;
+  telefono: string | null;
+  notas: string | null;
   articulo:
     | { id: null; titulo: string }
     | {
@@ -43,7 +44,7 @@ export const tiquetesApi = {
     api<Pagina<Tiquete>>("/panel/tiquetes/", { query: filtros }),
   cerrar: (id: number, resultado: ResultadoTiquete) =>
     api<Tiquete>(`/panel/tiquetes/${id}/cerrar/`, { metodo: "POST", cuerpo: { resultado } }),
-  anotar: (id: number, datos: Pick<Tiquete, "nombre" | "telefono" | "notas">) =>
+  anotar: (id: number, datos: { nombre: string; telefono: string; notas: string }) =>
     api<Tiquete>(`/panel/tiquetes/${id}/`, { metodo: "PATCH", cuerpo: datos }),
 };
 
