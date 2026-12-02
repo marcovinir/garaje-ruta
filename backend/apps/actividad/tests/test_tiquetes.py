@@ -81,3 +81,27 @@ def test_cierra_solo_abiertos_de_mas_de_siete_dias(db):
     assert cerrado.cerrado_por is None
     assert reciente.estado == "abierto" and reciente.cerrado_en is None
     assert vendido.estado == "vendido"
+
+
+def test_tope_por_articulo_y_hora(db, monkeypatch):
+    from apps.actividad import tiquetes
+    from apps.actividad.models import EventoComercial, Tiquete
+
+    monkeypatch.setattr(tiquetes, "TOPE_POR_ARTICULO_HORA", 2)
+    auto, otro = crear_auto(), crear_auto()
+    for codigo in ("GR-AAAA", "GR-BBBB", "GR-CCCC"):
+        assert enviar(codigo, auto).status_code == 204
+    # El mismo código sigue respondiendo con su tiquete; el tercero ya no abre uno nuevo.
+    assert enviar("GR-AAAA", auto).headers["X-Tiquete-Codigo"] == "GR-AAAA"
+    assert "X-Tiquete-Codigo" not in enviar("GR-DDDD", auto).headers
+    assert set(Tiquete.objects.values_list("codigo", flat=True)) == {"GR-AAAA", "GR-BBBB"}
+    assert EventoComercial.objects.filter(articulo=auto).count() == 5  # las consultas sí cuentan
+    assert enviar("GR-EEEE", otro).headers["X-Tiquete-Codigo"] == "GR-EEEE"
+
+
+def test_tope_total_por_hora(db, monkeypatch):
+    from apps.actividad import tiquetes
+
+    monkeypatch.setattr(tiquetes, "TOPE_TOTAL_HORA", 1)
+    assert enviar("GR-AAAA", crear_auto()).headers["X-Tiquete-Codigo"] == "GR-AAAA"
+    assert "X-Tiquete-Codigo" not in enviar("GR-BBBB", crear_auto()).headers

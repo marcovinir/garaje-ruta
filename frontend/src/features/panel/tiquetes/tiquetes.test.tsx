@@ -116,15 +116,16 @@ describe("tiquetes de interés", () => {
     expect(within(t).getByRole("button", { name: "Vendido" })).toBeEnabled();
   });
 
-  it("el demo ve los tiquetes pero sin botones ni campos editables", async () => {
+  it("el demo ve los tiquetes sin botones ni datos del cliente", async () => {
     const u = userEvent.setup();
-    responder([tiquete({ nombre: "Ana" })]);
+    responder([tiquete({ nombre: null, telefono: null, notas: null })]);
     renderPanel(<PaginaTiquetes />, { usuario: "demo" });
     const t = await tarjeta();
     expect(within(t).queryByRole("button", { name: "Vendido" })).not.toBeInTheDocument();
     await u.click(within(t).getByRole("button", { name: "GR-7K2Q: ver detalle" }));
     const dialogo = await screen.findByRole("dialog", { name: "Tiquete GR-7K2Q" });
-    expect(within(dialogo).getByLabelText("Nombre")).toHaveAttribute("readonly");
+    expect(within(dialogo).getByText(/datos del cliente .* no se muestran/)).toBeInTheDocument();
+    expect(within(dialogo).queryByLabelText("Nombre")).not.toBeInTheDocument();
     expect(within(dialogo).queryByRole("button", { name: "Guardar" })).not.toBeInTheDocument();
   });
 

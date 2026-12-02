@@ -54,6 +54,14 @@ class TiqueteSerializer(serializers.ModelSerializer):
             "notas": {"max_length": 2000},
         }
 
+    def to_representation(self, tiquete):
+        datos = super().to_representation(tiquete)
+        # La cuenta demo es pública: no ve los datos que el patio anota de sus clientes.
+        request = self.context.get("request")
+        if request is not None and not request.user.tiene_permiso(TIQUETES_ATENDER):
+            datos.update(nombre=None, telefono=None, notas=None)
+        return datos
+
     def get_seccion(self, tiquete) -> str:
         return (tiquete.origen or {}).get("seccion", "")
 
@@ -138,4 +146,4 @@ class TiquetesPanelViewSet(mixins.ListModelMixin, mixins.UpdateModelMixin, views
             tiquete.cerrado_en = timezone.now()
             tiquete.cerrado_por = request.user
             tiquete.save(update_fields=["estado", "cerrado_en", "cerrado_por"])
-        return Response(TiqueteSerializer(self.get_queryset().get(pk=tiquete.pk)).data)
+        return Response(self.get_serializer(self.get_queryset().get(pk=tiquete.pk)).data)
